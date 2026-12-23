@@ -231,7 +231,10 @@ function App(){
     if(selectedStacks.length!==2){setOffered([]);return;}
     const eligible=available.filter(c=>!offered.some(o=>o.id===c.id));
     const fixedPool=eligible.filter(c=>c.rarity===currentRarity&&c.roles.length>0);
-    const fixed=weightedPick(fixedPool,c=>c.roles.reduce((sum,r)=>sum+(roleScores[r]||15),0));
+    const eligibleRoles=ROLE_KEYS.filter(role=>fixedPool.some(chip=>chip.roles.includes(role)));
+    const fixedRole=weightedPick(eligibleRoles,role=>roleScores[role]||15);
+    const rolePool=fixedPool.filter(chip=>chip.roles.includes(fixedRole));
+    const fixed=weightedPick(rolePool,()=>1);
     const randomPool=eligible.filter(c=>c.id!==fixed?.id);
     const rarityWeights=difficulty==='normal'?(level<=1?{blue:60,purple:30,gold:10}:level===2?{blue:40,purple:40,gold:20}:{blue:20,purple:50,gold:30}):(level<=1?{blue:60,purple:37,gold:3}:level===2?{blue:40,purple:45,gold:15}:{blue:25,purple:50,gold:25});
     const randomWeight=c=>{
@@ -322,7 +325,7 @@ function App(){
       <div className="formula-note">
         <b>적용 규칙</b>
         <ul>
-          <li>고정 칸: 레벨에 맞는 희귀도에서 캐릭터의 지원·방어·공격·카드 점수를 기준으로 역할 태그 후보를 가중 선택합니다.</li>
+          <li>고정 칸: 레벨에 맞는 희귀도에서 캐릭터의 지원·방어·공격·카드 점수로 역할을 먼저 가중 추첨하고, 해당 역할 태그가 붙은 칩 중 하나를 제시합니다.</li>
           <li>랜덤 칸: 난이도와 레벨별 희귀도 비율을 적용한 뒤, 보유 계열 가중치 2.3배를 곱하는 모델입니다. 어려움 이상은 60/37/3, 40/45/15, 25/50/25이며 보통은 60/30/10, 40/40/20, 20/50/30입니다.</li>
           <li>이미 획득한 칩과 고정 계열에서 제외된 칩은 후보에서 제거합니다.</li>
         </ul>
@@ -382,6 +385,7 @@ function App(){
       <div className="source-links">
         <a href="https://steamcommunity.com/app/2622000/announcements/" target="_blank" rel="noreferrer">공식 업데이트</a>
         <a href="https://note.com/futaru3/n/n6e9af76fd8bb" target="_blank" rel="noreferrer">계열 가중치 실측</a>
+        <a href="https://note.com/mayuchips_astp/n/n634241918af7" target="_blank" rel="noreferrer">2배 독립 검증</a>
         <a href="https://note.com/futaru3/n/nf6b7e6b7df8" target="_blank" rel="noreferrer">보니 칩 선택 팁</a>
         <a href="https://aspa.qwqb.net/guide/characters/ema" target="_blank" rel="noreferrer">에마 캐릭터 자료</a>
         <a href="https://aspa.qwqb.net/guide/characters/hiro" target="_blank" rel="noreferrer">히로 캐릭터 자료</a>
