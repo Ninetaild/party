@@ -8,3 +8,61 @@
 .simulation-content{padding:0 15px 16px}
 .simulation-content>.notice{margin-top:4px}
 @media(max-width:620px){.simulation-details>summary{padding:13px;font-size:11px}.simulation-content{padding:0 11px 12px}}
+
+.character-select,.catalog-filters select,.target-select select{width:100%;background:#202638;border:1px solid #414a62;border-radius:9px;color:#edf0fa;padding:12px;font:inherit;font-size:13px}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.score-grid>div{padding:13px;background:#111722;border:1px solid #30384b;border-radius:10px}
+.score-grid span,.score-grid strong{display:block}
+.score-grid span{font-size:10px;color:#9ca7bd}
+.score-grid strong{font-size:23px;color:#d9d9ff;margin-top:4px}
+.muted{font-size:11px;color:#8792aa;margin:12px 0 0}
+.stack-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stack-card{border:1px solid #3b435a;background:#1b2232;color:#edf0fa;border-radius:13px;padding:13px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.stack-card.active{border-color:#a7a8ff;background:#292b48;box-shadow:inset 0 0 0 1px #a7a8ff44}
+.stack-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900}
+.stack-icon.mark,.chip-gem.mark{background:#3b3159;color:#d1baff}
+.stack-icon.starlight,.chip-gem.starlight{background:#4a3c2b;color:#f4d39a}
+.stack-icon.heal,.chip-gem.heal{background:#2e4a45;color:#a9ead5}
+.stack-icon.energy,.chip-gem.energy{background:#30465d;color:#a9d9ff}
+.stack-card strong{font-size:14px}.stack-card small{font-size:10px;color:#a6afc3}
+.stack-card p{font-size:10px;color:#8e9ab1;line-height:1.45;margin:0;min-height:28px}
+.stack-card em{font-size:10px;color:#b9baff;font-style:normal;margin-top:auto}
+.locked-line{font-size:11px;color:#c7c9e8;background:#111722;border-radius:9px;padding:12px;margin-top:12px}
+.controls{align-items:end}.control-note{background:#111722;border:1px solid #343b50;border-radius:9px;padding:10px 12px;min-height:42px}
+.control-note b,.control-note span{display:block}.control-note b{font-size:11px;color:#d9d9ff}.control-note span{font-size:10px;color:#8995ab;margin-top:3px}
+.offer-actions{display:flex;gap:8px;margin:14px 0}
+.primary,.secondary{border-radius:9px;padding:11px 15px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.primary{border:1px solid #9c9cff;background:#5557a0;color:#fff}.secondary{border:1px solid #414a62;background:#202638;color:#c8d0e2}
+.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.offer-card{position:relative;min-height:180px;border:1px solid #424b64;background:linear-gradient(150deg,#252c40,#171d2a);color:#f4f5fb;border-radius:13px;padding:14px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:9px;cursor:pointer}
+.offer-card:hover{border-color:#a5a5ff;transform:translateY(-2px)}
+.offer-position{font-size:10px;color:#aeb7cd}
+.rarity{font-size:9px;font-weight:900;letter-spacing:.1em;border-radius:5px;padding:4px 6px}
+.rarity.blue{background:#244d70;color:#b9e0ff}.rarity.purple{background:#4a326b;color:#e3c9ff}.rarity.gold{background:#655027;color:#ffe4a4}
+.offer-card strong{font-size:14px;line-height:1.35}.offer-card small{font-size:10px;color:#9ca9c0}.offer-card em{font-size:10px;color:#d2d3ff;font-style:normal}
+.offer-card>b{margin-top:auto;color:#aeb0ff;font-size:10px}
+.empty-offer{padding:26px 12px;text-align:center;border:1px dashed #444d65;border-radius:12px;color:#8793aa;font-size:12px}
+.formula-note{margin-top:15px;background:#111722;border:1px solid #343b50;border-radius:11px;padding:14px}
+.formula-note>b{font-size:12px;color:#dedfff}.formula-note ul{margin:8px 0;padding-left:18px;color:#aab4c8;font-size:11px;line-height:1.75}
+.formula-note small{font-size:10px;color:#8793aa;line-height:1.6;display:block}
+.catalog-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.catalog-count{font-size:10px;color:#8e9ab0;margin:12px 0}
+.chip-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.catalog-chip{display:grid;grid-template-columns:34px minmax(0,1fr);gap:7px 9px;align-items:center;padding:10px;border:1px solid #333b50;background:#171d2a;border-radius:10px}
+.catalog-chip.owned{border-color:#8c8df0;background:#262844}
+.chip-gem{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:900}
+.chip-gem.neutral{background:#30394b;color:#d1d8e8}
+.catalog-name strong,.catalog-name small{display:block}.catalog-name strong{font-size:11px;line-height:1.35}.catalog-name small{font-size:9px;color:#8995ab;margin-top:3px}
+.catalog-meta{grid-column:2;font-size:9px;color:#b8c0d3;line-height:1.45}
+.catalog-meta b{display:block;color:#b4b5ff;font-weight:600;margin-top:3px}
+.target-select{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:12px}.target-select label{font-size:11px;color:#9da8bf}
+.target-state{font-size:11px;color:#aeb8cc;margin:10px 0}
+.target-state b{color:#d8d9ff}
+.owned-list{display:grid;gap:6px}.owned-list>div{display:grid;grid-template-columns:50px 1fr 90px;gap:8px;align-items:center;background:#111722;border-radius:8px;padding:9px 11px;font-size:11px}
+.owned-list span,.owned-list small{color:#8995aa;font-size:10px}.owned-list p{color:#8995aa;font-size:11px}
+.reset{margin-top:12px}
+.source-panel ul{font-size:11px;line-height:1.8;color:#aeb7ca;padding-left:18px}
+.source-links{display:flex;gap:8px;flex-wrap:wrap}.source-links a{border:1px solid #3c435a;border-radius:7px;padding:7px 9px}
+.game-shot{margin:18px 0 0}.game-shot img{display:block;width:100%;border-radius:12px;border:1px solid #3b435a}.game-shot figcaption{font-size:10px;color:#8894ab;margin-top:7px}
+@media(max-width:700px){.stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.offer-grid{grid-template-columns:1fr}.offer-card{min-height:130px}.score-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.chip-catalog{grid-template-columns:1fr}.catalog-filters{grid-template-columns:1fr}.target-select{grid-template-columns:1fr}.offer-actions{flex-wrap:wrap}}
