@@ -206,7 +206,8 @@ function App(){
   const [owned,setOwned]=useState([]);
   const [selectedStacks,setSelectedStacks]=useState([]);
   const [targets,setTargets]=useState(['eagle']);
-  const [level,setLevel]=useState(2);\n  const [difficulty,setDifficulty]=useState('hard');
+  const [level,setLevel]=useState(2);
+  const [difficulty,setDifficulty]=useState('hard');
   const [offered,setOffered]=useState([]);
   const [history,setHistory]=useState([]);
   const [stackFilter,setStackFilter]=useState('all');
