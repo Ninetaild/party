@@ -211,12 +211,12 @@ function App(){
   const [offered,setOffered]=useState([]);
   const [history,setHistory]=useState([]);
   const [stackFilter,setStackFilter]=useState('all');
-  const [mapFilter,setMapFilter]=useState('all');
+  const [mapFilter,setMapFilter]=useState('all');\n  const [simulationMap,setSimulationMap]=useState('공통');
   const [seed,setSeed]=useState(0);
 
   const ownedStacks=[...new Set(owned.map(id=>CHIPS.find(c=>c.id===id)?.stack).filter(s=>s&&s!=='none'))];
   const lockedStacks=selectedStacks.length===2?selectedStacks:(ownedStacks.length>=2?ownedStacks:[]);
-  const available=useMemo(()=>CHIPS.filter(c=>!owned.includes(c.id)&&(!c.stack||c.stack==='none'||!lockedStacks.length||lockedStacks.includes(c.stack))),[owned,lockedStacks.join('|')]);
+  const available=useMemo(()=>CHIPS.filter(c=>!owned.includes(c.id)&&(!c.map||c.map===simulationMap)&&(!c.stack||c.stack==='none'||!lockedStacks.length||lockedStacks.includes(c.stack))),[owned,lockedStacks.join('|'),simulationMap]);
   const roleScores=useMemo(()=>{
     const result={...character.base};
     owned.forEach(id=>{const chip=CHIPS.find(c=>c.id===id);if(chip)Object.entries(chip.add).forEach(([k,v])=>result[k]=(result[k]||15)+v);});
@@ -299,6 +299,11 @@ function App(){
         <label>난이도 / 중앙·오른쪽 희귀도 비율
           <select value={difficulty} onChange={e=>{setDifficulty(e.target.value);setOffered([]);}}>
             <option value="normal">보통</option><option value="hard">어려움 이상</option>
+          </select>
+        </label>
+        <label>플레이 맵
+          <select value={simulationMap} onChange={e=>{setSimulationMap(e.target.value);setOffered([]);}}>
+            {['공통','아스트랄 드림호','영혼축제','워터타운','마법학원','용궁유원지','유령골목','원림중정','가을환상숲','이변도서관'].map(m=><option key={m} value={m}>{m}</option>)}
           </select>
         </label>
       </div>
