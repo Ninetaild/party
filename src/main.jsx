@@ -198,10 +198,11 @@ function App(){
     const fixedPool=eligible.filter(c=>c.rarity===currentRarity&&c.roles.length>0);
     const fixed=weightedPick(fixedPool,c=>c.roles.reduce((sum,r)=>sum+(roleScores[r]||15),0));
     const randomPool=eligible.filter(c=>c.id!==fixed?.id);
+    const rarityWeights=level<=1?{blue:60,purple:37,gold:3}:level===2?{blue:40,purple:45,gold:15}:{blue:25,purple:50,gold:25};
     const randomWeight=c=>{
       const ownedStack=ownedStacks.includes(c.stack);
       const stackFactor=c.stack&&c.stack!=='none'?(ownedStack?2.35:1):1;
-      return stackFactor;
+      return (rarityWeights[c.rarity]||1)*stackFactor;
     };
     const random=drawUnique(randomPool,2,randomWeight);
     const result=[fixed,...random].filter(Boolean);
@@ -277,7 +278,7 @@ function App(){
         <b>적용 규칙</b>
         <ul>
           <li>고정 칸: 레벨에 맞는 희귀도에서 캐릭터의 지원·방어·공격·카드 점수를 기준으로 역할 태그 후보를 가중 선택합니다.</li>
-          <li>랜덤 칸: 보유 중인 계열의 칩 가중치를 2.35배로 두는 실측 기반 모델입니다.</li>
+          <li>랜덤 칸: 레벨별 희귀도 비율(0~1레벨 60/37/3, 2레벨 40/45/15, 3레벨 25/50/25)에 보유 계열 가중치 2.35배를 곱하는 모델입니다.</li>
           <li>이미 획득한 칩과 고정 계열에서 제외된 칩은 후보에서 제거합니다.</li>
         </ul>
         <small>고정 칸의 정확한 내부 추첨식·후보 제외 순서는 공개되지 않았습니다. 이 화면은 공개 자료와 검증 글에 맞춘 근사 모델이며 게임 서버의 확률을 복제한다고 보장하지 않습니다.</small>
