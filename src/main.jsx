@@ -236,7 +236,7 @@ function App(){
     const rarityWeights=difficulty==='normal'?(level<=1?{blue:60,purple:30,gold:10}:level===2?{blue:40,purple:40,gold:20}:{blue:20,purple:50,gold:30}):(level<=1?{blue:60,purple:37,gold:3}:level===2?{blue:40,purple:45,gold:15}:{blue:25,purple:50,gold:25});
     const randomWeight=c=>{
       const ownedStack=ownedStacks.includes(c.stack);
-      const stackFactor=c.stack&&c.stack!=='none'?(ownedStack?2.35:1):1;
+      const stackFactor=c.stack&&c.stack!=='none'?(ownedStack?2.3:1):1;
       return (rarityWeights[c.rarity]||1)*stackFactor;
     };
     const random=drawUnique(randomPool,2,randomWeight);
@@ -323,7 +323,7 @@ function App(){
         <b>적용 규칙</b>
         <ul>
           <li>고정 칸: 레벨에 맞는 희귀도에서 캐릭터의 지원·방어·공격·카드 점수를 기준으로 역할 태그 후보를 가중 선택합니다.</li>
-          <li>랜덤 칸: 난이도와 레벨별 희귀도 비율을 적용한 뒤, 보유 계열 가중치 2.35배를 곱하는 모델입니다. 어려움 이상은 60/37/3, 40/45/15, 25/50/25이며 보통은 60/30/10, 40/40/20, 20/50/30입니다.</li>
+          <li>랜덤 칸: 난이도와 레벨별 희귀도 비율을 적용한 뒤, 보유 계열 가중치 2.3배를 곱하는 모델입니다. 어려움 이상은 60/37/3, 40/45/15, 25/50/25이며 보통은 60/30/10, 40/40/20, 20/50/30입니다.</li>
           <li>이미 획득한 칩과 고정 계열에서 제외된 칩은 후보에서 제거합니다.</li>
         </ul>
         <small>고정 칸의 정확한 내부 추첨식·후보 제외 순서는 공개되지 않았습니다. 이 화면은 공개 자료와 검증 글에 맞춘 근사 모델이며 게임 서버의 확률을 복제한다고 보장하지 않습니다.</small>
@@ -375,16 +375,19 @@ function App(){
       <ul>
         <li><b>1.txt</b> — 캐릭터 기본 역할 점수 35명과 역할군 등장 보정 설명.</li>
         <li><b>2.txt</b> — 칩 90여 종의 희귀도·역할군·추가 역할 가중치 및 맵 전용 칩.</li>
-        <li><b>계열 가중치</b> — 중앙·오른쪽·미션 보상은 보유 계열 칩의 추첨 가중치 약 2.35배(95% 신뢰구간 1.9~2.85), 왼쪽 고정 칸은 같은 보정 확인 안 됨.</li>
+        <li><b>계열 가중치</b> — 중앙·오른쪽·미션 보상은 보유 계열 칩의 추첨 가중치 약 2.3배(95% 신뢰구간 1.85~2.85), 왼쪽 고정 칸은 같은 보정 확인 안 됨.</li>
         <li><b>마노사바 콜라보 2차</b> — 사쿠라바 에마 15/15/60/60, 니카이도 히로 15/15/100/15. (지원/방어/공격/카드 순)</li>
-        <li><b>주의</b> — 2.35배는 커뮤니티 실측 추정치이며 공식 공개 수치가 아닙니다. 맵 전용 칩의 세부 등장 조건과 최신 패치 이후 내부 확률표는 별도 검증 대상입니다.</li>
+        <li><b>주의</b> — 2.3배는 FTR의 실측 추정치(95% 신뢰구간 1.85~2.85)이며, 별도 500회 검증에서는 2배로 추정되어 차이가 있습니다. 공식 공개 수치는 아닙니다. 맵 전용 칩의 세부 등장 조건과 최신 패치 이후 내부 확률표는 별도 검증 대상입니다.</li>
       </ul>
       <div className="source-links">
         <a href="https://steamcommunity.com/app/2622000/announcements/" target="_blank" rel="noreferrer">공식 업데이트</a>
         <a href="https://note.com/futaru3/n/n6e9af76fd8bb" target="_blank" rel="noreferrer">계열 가중치 실측</a>
-        <a href="https://note.com/futaru3/n/n6f6b7e6b7df8" target="_blank" rel="noreferrer">보니 칩 선택 팁</a>
+        <a href="https://note.com/futaru3/n/nf6b7e6b7df8" target="_blank" rel="noreferrer">보니 칩 선택 팁</a>
         <a href="https://aspa.qwqb.net/guide/characters/ema" target="_blank" rel="noreferrer">에마 캐릭터 자료</a>
         <a href="https://aspa.qwqb.net/guide/characters/hiro" target="_blank" rel="noreferrer">히로 캐릭터 자료</a>
+        <a href="https://aspa.qwqb.net/guide/chips" target="_blank" rel="noreferrer">칩 기본 규칙</a>
+        <a href="https://aspa.qwqb.net/guide/chips-advanced" target="_blank" rel="noreferrer">칩 추첨 상세</a>
+        <a href="https://aspa.qwqb.net/catalog/chip" target="_blank" rel="noreferrer">칩 이미지·툴팁 도감</a>
       </div>
       <figure className="game-shot"><img src="https://shared.steamstatic.com/store_item_assets/steam/apps/2622000/ss_ba964294e647ebba6ed8a0ca35dd0b8726a82785.1920x1080.jpg?t=1738730153" alt="아스트랄 파티 인게임 칩 3중 선택 화면"/><figcaption>실제 인게임 칩 3중 선택 화면 예시 · Steam 상점 스크린샷</figcaption></figure>
     </section>
