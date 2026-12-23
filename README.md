@@ -27,3 +27,16 @@ npm run dev
 
 ## 기술
 Vite + React
+
+
+## 공개 배포 (GitHub Pages)
+
+`main` 브랜치에 push하면 GitHub Actions가 자동으로 빌드하고 Pages에 배포합니다.
+
+최초 1회 저장소 설정이 필요합니다.
+
+1. GitHub 저장소의 **Settings → Pages**로 이동합니다.
+2. **Build and deployment → Source**를 **GitHub Actions**로 설정합니다.
+3. **Actions** 탭에서 **Deploy to GitHub Pages** 워크플로 실행 결과를 확인합니다.
+
+배포가 성공하면 공개 주소는 `https://ninetaild.github.io/party/` 입니다.
