@@ -138,7 +138,7 @@ const drawUnique=(items,n,weightFn)=>{
 function App(){
   const [characterId,setCharacterId]=useState('bonnie');
   const character=CHARACTERS.find(c=>c.id===characterId)||CHARACTERS[0];
-  const [owned,setOwned]=useState([]);
+  const [owned,setOwned]=useState([]);\n  const [selectedStacks,setSelectedStacks]=useState([]);
   const [targets,setTargets]=useState(['eagle']);
   const [level,setLevel]=useState(2);
   const [offered,setOffered]=useState([]);
@@ -160,7 +160,7 @@ function App(){
   const currentRarity=level<=1?'blue':level===2?'purple':'gold';
 
   function makeOffer(){
-    const eligible=available.filter(c=>!offered.some(o=>o.id===c.id));
+    if(selectedStacks.length!==2){setOffered([]);return;}\n    const eligible=available.filter(c=>!offered.some(o=>o.id===c.id));
     const fixedPool=eligible.filter(c=>c.rarity===currentRarity&&c.roles.length>0);
     const fixed=weightedPick(fixedPool,c=>c.roles.reduce((sum,r)=>sum+(roleScores[r]||15),0));
     const randomPool=eligible.filter(c=>c.id!==fixed?.id);
@@ -181,7 +181,7 @@ function App(){
     setOffered([]);
   }
   function reset(){
-    setOwned([]);setHistory([]);setOffered([]);setLevel(2);setTargets(['eagle']);
+    setOwned([]);setSelectedStacks([]);setHistory([]);setOffered([]);setLevel(2);setTargets(['eagle']);
   }
   const roleTotal=ROLE_KEYS.reduce((s,k)=>s+(roleScores[k]||0),0);
   const stats={total:CHIPS.length,available:available.length,owned:owned.length};
@@ -206,18 +206,18 @@ function App(){
     </section>
 
     <section className="panel">
-      <div className="section-title"><b>02</b><div><h2>계열 2개 선택</h2><p>저격·지원·회복·에너지 중 2개를 고르면 나머지 2계열 칩은 후보에서 제외됩니다. 무속성 칩은 계속 등장합니다.</p></div></div>
+      <div className="section-title"><b>02</b><div><h2>계열 2개 선택</h2><p>저격·지원·회복·에너지 중 2개를 고르면 계열을 먼저 2개 선택하세요. 선택하지 않은 2계열 칩은 후보에서 제외되며, 무속성 칩은 계속 등장합니다.</p></div></div>
       <div className="stack-grid">
-        {STACKS.map(s=><button key={s.id} className={'stack-card '+(ownedStacks.includes(s.id)?'active':'') } onClick={()=>{
+        {STACKS.map(s=><button key={s.id} className={'stack-card '+(selectedStacks.includes(s.id)||ownedStacks.includes(s.id)?'active':'') } onClick={()=>{
           if(ownedStacks.includes(s.id))return;
           if(ownedStacks.length>=2)return;
           const first=CHIPS.find(c=>c.stack===s.id&&!owned.includes(c.id));
           if(first)takeChip(first);
         }}>
-          <span className={'stack-icon '+s.color}>{s.name.slice(0,1)}</span><strong>{s.name}</strong><small>{s.original} 계열</small><p>{s.desc}</p><em>{ownedStacks.includes(s.id)?'고정됨':ownedStacks.length>=2?'선택 제한':'계열 고정용 칩 선택'}</em>
+          <span className={'stack-icon '+s.color}>{s.name.slice(0,1)}</span><strong>{s.name}</strong><small>{s.original} 계열</small><p>{s.desc}</p><em>{ownedStacks.includes(s.id)?'칩 획득으로 고정':selectedStacks.includes(s.id)?'선택됨':selectedStacks.length>=2?'2개 선택 완료':'계열 선택'}</em>
         </button>)}
       </div>
-      <div className="locked-line">현재 고정 계열: {ownedStacks.length?ownedStacks.map(stackName).join(' + '):'없음'} {ownedStacks.length===1?'(1개 선택됨 · 하나 더 선택 가능)':ownedStacks.length===2?'(2개 선택 완료)':''}</div>
+      <div className="locked-line">선택한 계열: {selectedStacks.length?selectedStacks.map(stackName).join(' + '):'없음'} · 실제 획득: {ownedStacks.length?ownedStacks.map(stackName).join(' + '):'없음'}</div>
     </section>
 
     <section className="panel">
