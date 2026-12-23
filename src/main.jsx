@@ -211,7 +211,8 @@ function App(){
   const [offered,setOffered]=useState([]);
   const [history,setHistory]=useState([]);
   const [stackFilter,setStackFilter]=useState('all');
-  const [mapFilter,setMapFilter]=useState('all');\n  const [simulationMap,setSimulationMap]=useState('공통');
+  const [mapFilter,setMapFilter]=useState('all');
+  const [simulationMap,setSimulationMap]=useState('공통');
   const [seed,setSeed]=useState(0);
 
   const ownedStacks=[...new Set(owned.map(id=>CHIPS.find(c=>c.id===id)?.stack).filter(s=>s&&s!=='none'))];
