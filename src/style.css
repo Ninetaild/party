@@ -66,3 +66,11 @@
 .game-shot{margin:18px 0 0}.game-shot img{display:block;width:100%;border-radius:12px;border:1px solid #3b435a}.game-shot figcaption{font-size:10px;color:#8894ab;margin-top:7px}
 @media(max-width:700px){.stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.offer-grid{grid-template-columns:1fr}.offer-card{min-height:130px}.score-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.chip-catalog{grid-template-columns:1fr}.catalog-filters{grid-template-columns:1fr}.target-select{grid-template-columns:1fr}.offer-actions{flex-wrap:wrap}}
+
+.tips-card{border:1px solid #5b568b;background:linear-gradient(145deg,#22233c,#171d2a);border-radius:12px;padding:17px}
+.tips-card h3{font-size:15px;color:#dedfff;margin:0 0 8px}
+.tips-card p{font-size:11px;line-height:1.75;color:#b4bfd2;margin:0 0 12px}
+.tip-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tip-chips span{font-size:10px;color:#d5d5ff;background:#34365a;border-radius:6px;padding:6px 8px}
+.tips-card>a{font-size:11px;color:#b7b8ff}
+.catalog-meta i{display:block;font-style:normal;color:#8e9bb3;font-size:9px;line-height:1.5;margin-top:4px}
