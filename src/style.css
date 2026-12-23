@@ -74,3 +74,9 @@
 .tip-chips span{font-size:10px;color:#d5d5ff;background:#34365a;border-radius:6px;padding:6px 8px}
 .tips-card>a{font-size:11px;color:#b7b8ff}
 .catalog-meta i{display:block;font-style:normal;color:#8e9bb3;font-size:9px;line-height:1.5;margin-top:4px}
+
+.offer-chip-image{width:58px;height:58px;object-fit:contain;align-self:center;margin:1px auto 0;filter:drop-shadow(0 5px 8px #0006)}
+.catalog-chip-image{width:34px;height:34px;object-fit:contain;align-self:center;justify-self:center;filter:drop-shadow(0 3px 5px #0005)}
+.offer-card{gap:7px}
+.offer-card .offer-position{align-self:stretch}
+@media(max-width:700px){.offer-chip-image{width:50px;height:50px}}
