@@ -114,6 +114,9 @@ function App() {
 
     <section className="panel simulation">
       <div className="section-title"><b>04</b><div><h2>등장 시뮬레이션</h2><p>역할군 점수와 스택 선택을 반영한 실험 영역입니다.</p></div></div>
+      <details className="simulation-details">
+        <summary><span>시뮬레이션 설정과 결과 보기</span><small>접기 / 펼치기</small></summary>
+        <div className="simulation-content">
       <div className="notice"><strong>주의 · 임시 계산 모델</strong><p>현재는 공개 가이드에서 확인된 구조를 바탕으로 만든 가설 모델입니다. 실제 게임의 슬롯별 후보군·가중치·확률표가 모두 검증되기 전까지 결과를 실제 등장 확률로 해석하면 안 됩니다.</p></div>
       <div className="controls">
         <div><label>시뮬레이션 횟수</label><select value={trials} onChange={e=>setTrials(Number(e.target.value))}><option value="1000">1,000회</option><option value="5000">5,000회</option><option value="20000">20,000회</option><option value="100000">100,000회</option></select></div>
@@ -126,6 +129,8 @@ function App() {
       <div className="bar"><i style={{width:(simulation.hitRate*100)+'%'}} /></div>
       <p className="result-caption">가상 추첨 {trials.toLocaleString()}회 · 후보 칩 {simulation.candidates}종 · 난수 시드 {seed+1}</p>
       <div className="prob-list">{simulation.probabilities.map(c=><div className="prob-row" key={c.id}><span>{c.name}{c.wanted && <b> TARGET</b>}</span><div className="mini-bar"><i style={{width:(c.probability*100)+'%'}} /></div><strong>{(c.probability*100).toFixed(1)}%</strong></div>)}</div>
+        </div>
+      </details>
     </section>
 
     <section className="panel sources">
