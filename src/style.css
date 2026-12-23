@@ -80,3 +80,7 @@
 .offer-card{gap:7px}
 .offer-card .offer-position{align-self:stretch}
 @media(max-width:700px){.offer-chip-image{width:50px;height:50px}}
+
+.controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.controls{grid-template-columns:1fr}}
