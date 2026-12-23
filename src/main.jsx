@@ -74,7 +74,7 @@ function App() {
       }
     }
     return { probabilities, hitRate: hits / trials, total, candidates: candidates.length };
-  }, [character, selectedTargets, stackChoice, trials, seed]);
+  }, [character, selectedTargets, stackChoice, trials, seed, slot]);
 
   return <main className="shell">
     <header className="hero">
