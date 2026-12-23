@@ -5,8 +5,8 @@ import './style.css';
 const CLASSES = ['공격', '지원', '생존', '카드'];
 const STACKS = ['마크', '회복', '스타라이트', '차지'];
 const CHARACTERS = [
-  { id: 'bonnie', name: '보니', required: '저격', initial: { 공격: 60, 지원: 15, 생존: 15, 카드: 30 } },
-  { id: 'lulu', name: '루루', required: '회복', initial: { 공격: 15, 지원: 60, 생존: 30, 카드: 15 } }
+  { id: 'bonnie', name: '보니', required: '저격', initial: { 공격: 1, 지원: 1, 생존: 1, 카드: 1 } },
+  { id: 'lulu', name: '루루', required: '회복', initial: { 공격: 1, 지원: 1, 생존: 1, 카드: 1 } }
 ];
 const CHIPS = [
   { id: 'sniper', name: '저격', classes: ['공격'], stack: '마크', note: '보니 기본 필수 칩' },
@@ -121,7 +121,7 @@ function App() {
       </div>
       <label className="stack-label">활성 스택 계열 · 최대 2종</label>
       <div className="stack-options">{STACKS.map(s=><button key={s} onClick={()=>setStackChoice(prev=>prev.includes(s)?prev.filter(x=>x!==s):prev.length<2?[...prev,s]:prev)} className={stackChoice.includes(s)?'stack active':'stack'}>{s}</button>)}</div>
-      <div className="weight-card"><div><span>캐릭터 기본 역할군 점수</span><strong>{CLASSES.map(k=>k+ ' '+character.initial[k]).join('  /  ')}</strong></div><div><span>목표 칩 반영 역할군</span><strong>{[...new Set(selectedTargets.flatMap(c=>c.classes))].join(' · ') || '없음'}</strong></div></div>
+      <div className="weight-card"><div><span>캐릭터 기본 역할군 점수 (임시 균등값)</span><strong>{CLASSES.map(k=>k+ ' '+character.initial[k]).join('  /  ')}</strong></div><div><span>목표 칩 반영 역할군</span><strong>{[...new Set(selectedTargets.flatMap(c=>c.classes))].join(' · ') || '없음'}</strong></div></div>
       <div className="result-head"><div><span>선택한 목표 칩의 합산 등장 비율</span><strong>{(simulation.hitRate*100).toFixed(2)}<small>%</small></strong></div><button onClick={()=>setSeed(x=>x+1)}>다시 계산 ↻</button></div>
       <div className="bar"><i style={{width:(simulation.hitRate*100)+'%'}} /></div>
       <p className="result-caption">가상 추첨 {trials.toLocaleString()}회 · 후보 칩 {simulation.candidates}종 · 난수 시드 {seed+1}</p>
