@@ -119,6 +119,38 @@ const CHIPS = [
  {id:'flowerPin',name:'꽃 머리핀',rarity:'gold',stack:'none',roles:[],add:{},map:'이변도서관'}
 ];
 
+
+const CHIP_EFFECTS = {
+ eagle:'공격 시 표식 +1. 대상의 표식 수에 비례해 공격력이 상승합니다.',
+ sight:'공격력 +2. 적을 공격할 때 표식 +1.',
+ target:'턴 시작 시 가까운 적에게 표식을 부여합니다.',
+ fanSmall:'스킬 사용 시 주변 적에게 표식을 부여합니다.',
+ fanLarge:'스킬 사용 시 주변 적에게 표식을 부여하고 카드를 얻습니다.',
+ airbag:'피해를 받을 때 에너지를 얻고, 치명 피해를 에너지로 무효화합니다.',
+ energySword:'공격 적중 시 에너지를 얻고, 에너지가 쌓이면 공격력이 상승합니다.',
+ energyRecovery:'이동 누적에 따라 에너지를 얻습니다.',
+ core:'스킬 사용 시 카드 사용 횟수를 늘리고, 에너지를 소모해 쿨타임을 줄입니다.',
+ perpetual:'턴 시작 시 에너지 상태에 따라 이동력을 보완합니다.',
+ shield:'피격 시 회복 중첩과 코인을 얻습니다.',
+ badge:'아군을 회복하거나 송금할 때 자신과 대상에게 회복 중첩을 부여합니다.',
+ cutterBlue:'HP가 가득 찼을 때 공격력이 오르고, 회복 중첩에 따라 공격력이 더 상승합니다.',
+ cutterGold:'HP가 가득 찼을 때 공격력이 크게 오르고, 회복 중첩에 따라 공격력이 더 상승합니다.',
+ vitamin:'카드를 얻을 때 회복 중첩을 얻습니다.',
+ candy:'카드를 사용할 때 회복 중첩을 얻고 조건을 만족하면 카드 사용 횟수가 증가합니다.',
+ piggy:'카드를 일정 횟수 사용하면 코인을 얻습니다.',
+ atm:'송금할 때 자신과 아군이 스타라이트를 얻습니다.',
+ die:'주사위와 이동 누적 조건으로 코인·스타라이트를 얻습니다.',
+ hammer:'스타라이트를 쌓고 코인을 소모해 공격력을 높입니다.',
+ flashlight:'적을 공격할 때 스타라이트를 얻고, 누적량에 따라 공격력이 상승합니다.',
+ battery:'스킬 쿨타임을 줄입니다.'
+};
+const CHARACTER_TIPS = {
+ bonnie:{title:'표식 중심 공격 빌드',body:'표적 → 표준 조준경 → 이글 아이 순으로 노리는 구성이 대표적입니다. 보니는 공격 역할 점수가 높아 왼쪽 고정 칸에서 공격 태그 칩을 노리기 좋습니다. 표식 계열을 먼저 고정하면 중앙·오른쪽 칸에서 표식 칩이 더 자주 제시됩니다.',chips:['target','sight','eagle','fanSmall'],source:'https://note.com/futaru3/n/n6f7b6e6b7df8'},
+ lulu:{title:'회복 중첩과 커터 연계',body:'우정 배지·버퍼 방패로 회복 중첩과 코인을 확보하고, 커터칼로 공격력을 끌어올리는 구성이 핵심입니다. 회복 스택을 유지할 수 있는지, HP 만충 조건을 맞출 수 있는지를 함께 고려합니다.',chips:['badge','shield','cutterBlue','cutterGold'],source:'https://note.com/lionraikou/n/n77cbe2e4efb2'},
+ ema:{title:'마크 우선, 힐은 팀 상황에 따라',body:'마크 빌드는 스킬의 공격 버프와 표식의 피해 증가를 겹치는 방향입니다. 선풍기·표준 조준경·이글 아이가 핵심입니다. 생존과 코인 수급이 불안하면 버퍼 방패·커터·우정 배지 등 힐 빌드를 고려합니다. 스타라이트는 코인 지원이 부족할 때 대안입니다.',chips:['fanSmall','fanLarge','sight','eagle','shield','cutterBlue','badge','atm'],source:'https://note.com/facelessss8844/n/n1219ed43fa50'},
+ hiro:{title:'마크 + 에너지 조합',body:'히로는 마크와 에너지를 함께 가져가는 공략이 제안됩니다. 표적으로 스킬 대상에게 표식을 먼저 붙이고, 에너지 계열로 스킬 회전과 생존을 보완합니다. 우아한 깃털·숫돌·아드레날린·헬멧도 상황에 따라 선택합니다. 에마와 함께라면 시작 시 부활 관련 시너지가 생깁니다.',chips:['target','feather','whetstone','adrenaline','battery','core','perpetual','airbag'],source:'https://note.com/t0kunani/n/ndb4a684a5b95'}
+};
+
 const rarityLabel = {blue:'파랑 · Lv0~1',purple:'보라 · Lv2',gold:'금색 · Lv3'};
 const stackName = id => STACKS.find(s=>s.id===id)?.name || '무속성';
 const weightedPick = (items, weightFn) => {
@@ -263,10 +295,10 @@ function App(){
       </div>
       <div className="catalog-count">{visibleChips.length}개 표시 / 전체 {stats.total}개 · 획득 {stats.owned}개</div>
       <div className="chip-catalog">
-        {visibleChips.map(c=><article className={'catalog-chip '+(owned.includes(c.id)?'owned':'')} key={c.id}>
+        {visibleChips.map(c=><article title={CHIP_EFFECTS[c.id]||'툴팁 설명 미확인'} className={'catalog-chip '+(owned.includes(c.id)?'owned':'')} key={c.id}>
           <div className={'chip-gem '+(c.stack==='none'?'neutral':c.stack)}>{c.stack==='none'?'◇':stackName(c.stack).slice(0,1)}</div>
           <div className="catalog-name"><strong>{c.name}</strong><small>{rarityLabel[c.rarity]} · {stackName(c.stack)}{c.map?' · '+c.map:''}</small></div>
-          <div className="catalog-meta">{c.roles.length?c.roles.join('·'):'태그 없음'}<b>{Object.keys(c.add).length?Object.entries(c.add).map(([k,v])=>k+' +'+v).join(' / '):'추가 점수 없음'}</b></div>
+          <div className="catalog-meta">{c.roles.length?c.roles.join('·'):'태그 없음'}{CHIP_EFFECTS[c.id]&&<i>{CHIP_EFFECTS[c.id]}</i>}<b>{Object.keys(c.add).length?Object.entries(c.add).map(([k,v])=>k+' +'+v).join(' / '):'추가 점수 없음'}</b></div>
         </article>)}
       </div>
     </section>
@@ -281,8 +313,18 @@ function App(){
       <button className="secondary reset" onClick={reset}>전체 진행 초기화</button>
     </section>
 
+
+    <section className="panel">
+      <div className="section-title"><b>06</b><div><h2>캐릭터별 칩 팁</h2><p>툴팁 효과와 note 공략을 연결한 추천 방향입니다. 파티·맵·상황에 따라 달라질 수 있습니다.</p></div></div>
+      <div className="tips-card">
+        <h3>{CHARACTER_TIPS[characterId]?.title||'일반 빌드 참고'}</h3>
+        <p>{CHARACTER_TIPS[characterId]?.body||'해당 캐릭터의 상세 공략은 자료가 추가되는 대로 보완합니다.'}</p>
+        <div className="tip-chips">{(CHARACTER_TIPS[characterId]?.chips||[]).map(id=>{const x=CHIPS.find(c=>c.id===id);return x?<span key={id}>{x.name}</span>:null;})}</div>
+        {CHARACTER_TIPS[characterId]?.source&&<a href={CHARACTER_TIPS[characterId].source} target="_blank" rel="noreferrer">관련 note 공략 읽기</a>}
+      </div>
+    </section>
     <section className="panel source-panel">
-      <div className="section-title"><b>06</b><div><h2>자료와 검증 상태</h2><p>원자료, 실측 검증, 캐릭터 팁을 분리해 반영했습니다.</p></div></div>
+      <div className="section-title"><b>07</b><div><h2>자료와 검증 상태</h2><p>원자료, 실측 검증, 캐릭터 팁을 분리해 반영했습니다.</p></div></div>
       <ul>
         <li><b>1.txt</b> — 캐릭터 기본 역할 점수 35명과 역할군 등장 보정 설명.</li>
         <li><b>2.txt</b> — 칩 90여 종의 희귀도·역할군·추가 역할 가중치 및 맵 전용 칩.</li>
