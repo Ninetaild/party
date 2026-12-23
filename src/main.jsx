@@ -120,6 +120,39 @@ const CHIPS = [
 ];
 
 
+const CHIP_IMAGES = {
+ target:'https://aspa.qwqb.net/assets/target-board-DvRazr6j.webp',
+ sight:'https://aspa.qwqb.net/assets/standard-sight-BSY6oqVT.webp',
+ eagle:'https://aspa.qwqb.net/assets/eagle-eye-sight-23d9243h.webp',
+ fanSmall:'https://aspa.qwqb.net/assets/handheld-fan-small-q8q1K7g_.webp',
+ fanLarge:'https://aspa.qwqb.net/assets/handheld-fan-large-Ch2x85n7.webp',
+ spray:'https://aspa.qwqb.net/assets/marking-spray-can-Db9BrGC5.webp',
+ shuriken:'https://aspa.qwqb.net/assets/ninja-throwing-darts-CYB6s4MR.webp',
+ cutterBlue:'https://aspa.qwqb.net/assets/utility-knife-basic-C9wHpFWv.webp',
+ cutterGold:'https://aspa.qwqb.net/assets/utility-knife-sharp-D_WmShgb.webp',
+ firstaidBlue:'https://aspa.qwqb.net/assets/medical-kit-emergency-treatment-DlwUpKkM.webp',
+ firstaidGold:'https://aspa.qwqb.net/assets/medical-kit-comprehensive-treatment-AUCsIE0B.webp',
+ vitamin:'https://aspa.qwqb.net/assets/vitamin-pills-Di8uD_HL.webp',
+ candy:'https://aspa.qwqb.net/assets/tasty-candy-CjDPJmoc.webp',
+ stew:'https://aspa.qwqb.net/assets/gourmet-stew-Ds3y4kpe.webp',
+ shield:'https://aspa.qwqb.net/assets/buffer-shield-BXJYIpTc.webp',
+ badge:'https://aspa.qwqb.net/assets/friendship-badge-DOGWlYPd.webp',
+ energyRecovery:'https://aspa.qwqb.net/assets/energy-recycler-chggbOae.webp',
+ energySword:'https://aspa.qwqb.net/assets/electric-blade-C08MUPHM.webp',
+ warp:'https://aspa.qwqb.net/assets/warp-engine-2p8XurvE.webp',
+ airbag:'https://aspa.qwqb.net/assets/air-bag-DpuQ5cbo.webp',
+ core:'https://aspa.qwqb.net/assets/electric-core-DgsVabWw.webp',
+ perpetual:'https://aspa.qwqb.net/assets/perpetual-motion-machine-CfbAhq_5.webp',
+ flashlight:'https://aspa.qwqb.net/assets/flashlight-bright-DmbRt1OB.webp',
+ bankblue:'https://aspa.qwqb.net/assets/bank-card-low-balance-BqFFWnFT.webp',
+ bankpurple:'https://aspa.qwqb.net/assets/bank-card-high-balance-C76eS9Dk.webp',
+ bankgold:'https://aspa.qwqb.net/assets/bank-card-unlimited-balance-KLPMorJ5.webp',
+ die:'https://aspa.qwqb.net/assets/8-sided-die-D4a_jGAz.webp',
+ atm:'https://aspa.qwqb.net/assets/atm-Dz7vdsD5.webp',
+ hammer:'https://aspa.qwqb.net/assets/star-coin-hammer-ByXThY3P.webp',
+ shootingpurple:'https://aspa.qwqb.net/assets/shooting-star-purple-UPw3P71L.webp',
+ shootinggold:'https://aspa.qwqb.net/assets/shooting-star-gold-Daask_Ne.webp'
+};
 const CHIP_EFFECTS = {
  eagle:'공격 시 표식 +1. 대상의 표식 수에 비례해 공격력이 상승합니다.',
  sight:'공격력 +2. 적을 공격할 때 표식 +1.',
@@ -173,7 +206,7 @@ function App(){
   const [owned,setOwned]=useState([]);
   const [selectedStacks,setSelectedStacks]=useState([]);
   const [targets,setTargets]=useState(['eagle']);
-  const [level,setLevel]=useState(2);
+  const [level,setLevel]=useState(2);\n  const [difficulty,setDifficulty]=useState('hard');
   const [offered,setOffered]=useState([]);
   const [history,setHistory]=useState([]);
   const [stackFilter,setStackFilter]=useState('all');
@@ -198,7 +231,7 @@ function App(){
     const fixedPool=eligible.filter(c=>c.rarity===currentRarity&&c.roles.length>0);
     const fixed=weightedPick(fixedPool,c=>c.roles.reduce((sum,r)=>sum+(roleScores[r]||15),0));
     const randomPool=eligible.filter(c=>c.id!==fixed?.id);
-    const rarityWeights=level<=1?{blue:60,purple:37,gold:3}:level===2?{blue:40,purple:45,gold:15}:{blue:25,purple:50,gold:25};
+    const rarityWeights=difficulty==='normal'?(level<=1?{blue:60,purple:30,gold:10}:level===2?{blue:40,purple:40,gold:20}:{blue:20,purple:50,gold:30}):(level<=1?{blue:60,purple:37,gold:3}:level===2?{blue:40,purple:45,gold:15}:{blue:25,purple:50,gold:25});
     const randomWeight=c=>{
       const ownedStack=ownedStacks.includes(c.stack);
       const stackFactor=c.stack&&c.stack!=='none'?(ownedStack?2.35:1):1;
@@ -262,13 +295,18 @@ function App(){
             <option value="0">Lv0 · 파랑</option><option value="1">Lv1 · 파랑</option><option value="2">Lv2 · 보라</option><option value="3">Lv3 · 금색</option>
           </select>
         </label>
-        <div className="control-note"><b>왼쪽 칸</b><span>역할 점수에 따른 후보 선택</span></div>
+        <label>난이도 / 중앙·오른쪽 희귀도 비율
+          <select value={difficulty} onChange={e=>{setDifficulty(e.target.value);setOffered([]);}}>
+            <option value="normal">보통</option><option value="hard">어려움 이상</option>
+          </select>
+        </label>
       </div>
       <div className="offer-actions"><button className="primary" onClick={makeOffer}>칩 3개 제시하기</button><button className="secondary" onClick={()=>setOffered([])}>초기화</button></div>
       {offered.length>0?<div className="offer-grid">
         {offered.map((c,i)=><button key={c.id} className="offer-card" onClick={()=>takeChip(c)}>
           <span className="offer-position">{i===0?'고정 칸':i===1?'랜덤 칸 1':'랜덤 칸 2'}</span>
           <span className={'rarity '+c.rarity}>{c.rarity==='blue'?'BLUE':c.rarity==='purple'?'PURPLE':'GOLD'}</span>
+          {CHIP_IMAGES[c.id]&&<img className="offer-chip-image" src={CHIP_IMAGES[c.id]} alt={c.name} loading="lazy"/>}
           <strong>{c.name}</strong><small>{stackName(c.stack)} · {c.roles.length?c.roles.join(' / '):'역할 태그 없음'}</small>
           <em>{Object.keys(c.add).length?Object.entries(c.add).map(([k,v])=>k+' +'+v).join(' · '):'추가 역할 점수 없음'}</em>
           <b>이 칩 선택</b>
@@ -278,7 +316,7 @@ function App(){
         <b>적용 규칙</b>
         <ul>
           <li>고정 칸: 레벨에 맞는 희귀도에서 캐릭터의 지원·방어·공격·카드 점수를 기준으로 역할 태그 후보를 가중 선택합니다.</li>
-          <li>랜덤 칸: 레벨별 희귀도 비율(0~1레벨 60/37/3, 2레벨 40/45/15, 3레벨 25/50/25)에 보유 계열 가중치 2.35배를 곱하는 모델입니다.</li>
+          <li>랜덤 칸: 난이도와 레벨별 희귀도 비율을 적용한 뒤, 보유 계열 가중치 2.35배를 곱하는 모델입니다. 어려움 이상은 60/37/3, 40/45/15, 25/50/25이며 보통은 60/30/10, 40/40/20, 20/50/30입니다.</li>
           <li>이미 획득한 칩과 고정 계열에서 제외된 칩은 후보에서 제거합니다.</li>
         </ul>
         <small>고정 칸의 정확한 내부 추첨식·후보 제외 순서는 공개되지 않았습니다. 이 화면은 공개 자료와 검증 글에 맞춘 근사 모델이며 게임 서버의 확률을 복제한다고 보장하지 않습니다.</small>
@@ -298,7 +336,7 @@ function App(){
       <div className="catalog-count">{visibleChips.length}개 표시 / 전체 {stats.total}개 · 획득 {stats.owned}개</div>
       <div className="chip-catalog">
         {visibleChips.map(c=><article title={CHIP_EFFECTS[c.id]||'툴팁 설명 미확인'} className={'catalog-chip '+(owned.includes(c.id)?'owned':'')} key={c.id}>
-          <div className={'chip-gem '+(c.stack==='none'?'neutral':c.stack)}>{c.stack==='none'?'◇':stackName(c.stack).slice(0,1)}</div>
+          {CHIP_IMAGES[c.id]?<img className="catalog-chip-image" src={CHIP_IMAGES[c.id]} alt={c.name} loading="lazy"/>:<div className={'chip-gem '+(c.stack==='none'?'neutral':c.stack)}>{c.stack==='none'?'◇':stackName(c.stack).slice(0,1)}</div>}
           <div className="catalog-name"><strong>{c.name}</strong><small>{rarityLabel[c.rarity]} · {stackName(c.stack)}{c.map?' · '+c.map:''}</small></div>
           <div className="catalog-meta">{c.roles.length?c.roles.join('·'):'태그 없음'}{CHIP_EFFECTS[c.id]&&<i>{CHIP_EFFECTS[c.id]}</i>}<b>{Object.keys(c.add).length?Object.entries(c.add).map(([k,v])=>k+' +'+v).join(' / '):'추가 점수 없음'}</b></div>
         </article>)}
