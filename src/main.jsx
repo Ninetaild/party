@@ -180,7 +180,7 @@ function App(){
   const [seed,setSeed]=useState(0);
 
   const ownedStacks=[...new Set(owned.map(id=>CHIPS.find(c=>c.id===id)?.stack).filter(s=>s&&s!=='none'))];
-  const lockedStacks=ownedStacks.length>=2?ownedStacks:[];
+  const lockedStacks=selectedStacks.length===2?selectedStacks:(ownedStacks.length>=2?ownedStacks:[]);
   const available=useMemo(()=>CHIPS.filter(c=>!owned.includes(c.id)&&(!c.stack||c.stack==='none'||!lockedStacks.length||lockedStacks.includes(c.stack))),[owned,lockedStacks.join('|')]);
   const roleScores=useMemo(()=>{
     const result={...character.base};
@@ -271,7 +271,7 @@ function App(){
           <em>{Object.keys(c.add).length?Object.entries(c.add).map(([k,v])=>k+' +'+v).join(' · '):'추가 역할 점수 없음'}</em>
           <b>이 칩 선택</b>
         </button>)}
-      </div>:<div className="empty-offer">「칩 3개 제시하기」를 눌러 선택지를 생성하세요.</div>}
+      </div>:<div className="empty-offer">계열 2개를 먼저 선택한 뒤 「칩 3개 제시하기」를 누르세요.</div>}
       <div className="formula-note">
         <b>적용 규칙</b>
         <ul>
